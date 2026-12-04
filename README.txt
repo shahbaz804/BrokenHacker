@@ -1,21 +1,20 @@
-BROKEN HACKER MD — Simple Vercel Pairing Page
+BROKEN HACKER MD — VERCEL PAIRING WEBSITE
 
-The page now asks for ONLY the WhatsApp number. The backend URL and API secret
-are stored as Vercel environment variables and are not shown to visitors.
+Deploy this folder to Vercel as its own project. It contains index.html, api/pair.js, and broken-logo.png.
 
-1) Deploy this folder/repository to Vercel.
-2) In Vercel → Project → Settings → Environment Variables, add:
-   BOT_BACKEND_URL = https://YOUR-RUNNING-BOT-PANEL-DOMAIN
-   PAIRING_API_TOKEN = the same long secret configured on your bot host
-   Do not add /api/pair to BOT_BACKEND_URL.
-3) On the Node.js bot host, set:
-   PAIRING_API_TOKEN = the exact same secret (at least 24 characters)
-   PAIRING_ALLOWED_ORIGIN = https://YOUR-VERCEL-DOMAIN.vercel.app
-   Keep the existing PORT setting supplied by your host.
-4) Restart/redeploy the bot and redeploy the Vercel project after setting its variables.
+Vercel Project Settings > Environment Variables:
+BOT_BACKEND_URL = public HTTPS base URL of your KataBump Node backend (no trailing slash)
+PAIRING_API_TOKEN = same secret configured on KataBump
 
-Important:
-- The bot must be running and its pairing API must be reachable at
-  https://YOUR-BOT-DOMAIN/api/pair.
-- Keep PAIRING_API_TOKEN private. Never put it in index.html or public GitHub code.
-- Pairing codes and WhatsApp auth/session files are sensitive. Do not share them.
+Redeploy after adding/changing environment variables.
+
+The website includes the WhatsApp channel link:
+https://whatsapp.com/channel/0029VbEF8YaFMqrXonxq1g3m
+
+KATABUMP BACKEND:
+In the backend folder, configure .env beside index.js:
+PAIRING_API_TOKEN=the_same_random_secret_at_least_24_chars
+PAIRING_ALLOWED_ORIGIN=https://YOUR-VERCEL-DOMAIN.vercel.app
+PORT=3000 (only if KataBump does not set PORT automatically)
+
+Use the publicly reachable HTTPS address of the KataBump service for BOT_BACKEND_URL. Do not put the token in frontend files or expose .env/auth folders.
